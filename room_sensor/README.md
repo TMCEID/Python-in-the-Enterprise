@@ -1,118 +1,182 @@
-# Your room-sensor project: start small
+# Your room-sensor project — completed reference solution
 
-You are building a program that reads sensor measurements, helps you understand
-what you have received, applies a calibration, calculates statistics, and saves
-useful results. Later, you will use the same processing ideas on a stream of
-measurements. **Today, you work with small, finite files.**
+> **Git iteration:** start with [GIT_START_HERE.md](GIT_START_HERE.md).
+> This copy adds Git settings and student-facing guides; the Python code is
+> unchanged. No `.git` history or remote is bundled. For your own unfinished
+> project, use the separate Git-files add-on instead of replacing your code.
 
-This folder is your starting point, not a finished application. You have one small
-working example, clear interfaces, sample files, and tasks to complete. Functions
-marked `YOUR TASK` deliberately raise `NotImplementedError` until you implement
-them. The normal first run does not call those unfinished functions.
+This is the solved companion to **room_sensor_backbone_annotation_fix**. All tasks
+from the finite-data assignment and Extension 1 are implemented. The small folder
+layout, function names and data contract are retained, so you can compare one
+function at a time with your own work.
 
-## 1. Run something before changing anything
+This is still a folder of Python modules, **not an installable distribution**.
+There is no `pyproject.toml`, manifest, setup command, pre-initialised Git history, web server,
+browser application, database, asynchronous collector or metaprogramming framework.
+You need only Python's standard library. No `pip install` command is needed.
 
-**Annotation-fix edition:** this copy uses compatible `Optional` / `Union` type
-hints in the logging and storage modules. See `COMPATIBILITY.md` if your interpreter
-is older than the original classroom target. No exercise solutions were added.
+**Keep your own attempt in a separate folder.** Extract this reference next to it;
+do not overwrite your unfinished work just to try the solution.
 
-Use Python 3.11 or newer. There are no third-party dependencies and no installation
-step. Extract the folder, open a terminal inside it, and run:
+## 1. Choose the stage you want to study
+
+Open a terminal inside this extracted folder. Start with the completed finite
+assignment, whose settings are ordinary Python variables:
+
+```bash
+python run_finite.py
+```
+
+Then try the completed configuration extension:
 
 ```bash
 python run.py
 ```
 
-On a system where the command is named `python3`, use `python3 run.py`. On Windows,
-`py -3 run.py` also works when the selected Python is 3.11 or newer. An editor's
-Run button is fine too: choose `run.py`, not an individual helper module.
+The second command reads `config/example.json`. You can also choose a file explicitly:
 
-The program reads three temperatures: 20, 21, and 22 C. You should see:
-
-```text
-Uncalibrated summary: {'count': 3, 'mean': 21.0, 'minimum': 20.0, 'maximum': 22.0}
+```bash
+python run.py config/example.json
 ```
 
-You will also see log messages and a new `output/baseline.json` file. **No
-calibration is applied in this baseline.** Its warning and output metadata say so.
-Repeated runs replace this small output snapshot; they do not change `data/`.
-The log and print lines may interleave because they use different output streams.
+On systems where your interpreter is called `python3`, use that name instead.
+On Windows, `py -3 run.py` selects an installed Python 3 interpreter.
+The `Optional` / `Union` annotation fix is retained. See `COMPATIBILITY.md` for
+exactly which version was executed and which checks were syntax-only.
 
-## 2. Know what is already working
+Both stages use the larger 36-record fixture, select six laboratory temperatures,
+and apply scale 1.02 and offset -0.4. Their selected mean is approximately **21.02 C**.
+Both print a `Calibrated summary:` line followed by a dictionary with count, mean,
+minimum, maximum, median and sample standard deviation. Float display can include
+extra digits; compare numerical values with a tolerance.
 
-| Supplied working example | Work you will add |
+The raw laboratory-temperature mean remains **21.0 C**. The source files are not
+changed. The tiny file is still available for hand calculations and small tests.
+
+## 2. Find the results
+
+| Command | New files, created when you run it |
 |---|---|
-| Read CSV and check the common record format | Read JSON and JSON Lines |
-| Select a single room/sensor/metric | Explore and summarise all series separately |
-| Apply a scalar calibration formula | Calibrate whole records without mutation |
-| Calculate count, mean, minimum, maximum | Add median and sample standard deviation |
-| Save a JSON snapshot | Save CSV and JSON Lines snapshots |
-| Display console logs | Also keep an append-only file log |
-| Use explicit choices in `run.py` | Load and validate a configuration file |
+| `python run_finite.py` | `output/finite/calibrated.csv`, `calibrated.jsonl`, `summary.json`, `run.log` |
+| `python run.py` | `output/calibrated.csv`, `output/summary.json`, `output/run.log` |
 
-A sample configuration file is included for **Extension 1**. It is not read by the
-baseline, and the configuration tasks are not yet implemented. Passing a config
-argument to the starter is rejected rather than silently ignored. There is no hidden
-completed solution and no automatic discovery mechanism.
+`summary.json` contains the selected result, its identity/unit, the calibration
+settings, the raw-data exploration report, and six **separate raw-series summaries**.
+Those raw summaries have not been calibrated. Do not confuse them with the
+selected calibrated summary near the top of the report.
 
-## 3. Open only the files you need
+The configured run always saves processed records as CSV, as specified in X4.
+The JSON Lines writer is exercised by `run_finite.py` and by the tests; input
+format selection does not change the configured output format.
+
+Snapshots replace earlier snapshots. Logs append to earlier messages. A second
+run does not duplicate measurement rows. Stop reading on the first invalid
+measurement; do not quietly analyse only the valid prefix.
+
+## 3. Use the two entry points as successive versions, not two applications
+
+`run_finite.py` shows the first assignment in full:
 
 ```text
-room_sensor_backbone/
-    run.py                    Start here: the visible processing order
-    records.py                Supplied common record parser
-    readers.py                CSV example; JSON / JSON Lines tasks
-    calibration.py            Scalar example; record-calibration task
-    analysis.py               Selection / basic summary; exploration / stats tasks
-    storage.py                JSON example; CSV / JSON Lines tasks
-    logging_service.py        Console example; file-log task
-    configuration.py          Extension 1: file configuration tasks
-    processing.py             Extension 1: pure finite-pipeline task
-    data/                     Tiny, larger, equivalent-format and broken inputs
-    config/example.json       Extension 1 specimen, not a package manifest
-    checks/                   Optional checks to use after trying the examples
-    README.md                 This starting page
-    DATA_CONTRACT.md           The record your modules agree to exchange
-    STUDENT_GUIDE.md           Your first tasks, hints and acceptance examples
-    EXTENSION_1.md             Configuration and functional processing
-    NEXT_STEP.md              Preparation for generators; do not start here
-    PROGRESS.md                Your short working notes
-    VALIDATION.md              What was checked in the distributed starter
+visible Python settings
+    -> configure logging
+    -> read and explore raw data
+    -> select one series
+    -> calibrate into new records
+    -> calculate statistics
+    -> save CSV, JSON Lines and summary JSON
 ```
 
-`output/` is created when you run the program. It is not supplied as input data.
-You do not need to read the optional checks before understanding the first run.
+`run.py` shows how that same work evolves in Extension 1:
 
-## 4. Follow the progression
+```text
+load/validate JSON settings once
+    -> resolve paths and prevent collisions
+    -> configure logging
+    -> read and explore raw data
+    -> call the pure process_readings function
+    -> save CSV and summary JSON
+```
 
-Read `DATA_CONTRACT.md`, then work through `STUDENT_GUIDE.md`. Complete and connect
-one function at a time. After your finite pipeline works, move to `EXTENSION_1.md`.
-Only then read `NEXT_STEP.md` to prepare for generator-based sources.
+There is deliberately some repetition in the entry points: compare the visible
+steps directly rather than chase a new orchestration framework. Both use the
+same readers, calibration, analysis and storage functions.
 
-Here, a **service** means a function or small module with a clear job: read data,
-load settings, or save results. It does not mean a web server or a background
-process. There are no classes to subclass, decorators to register, web routes,
-threads, asynchronous tasks, databases, or browser code to learn in this stage.
+## 4. Read the code in this order
 
-This is an ordinary folder of Python modules, not an installable distribution.
-Do not create packaging metadata or initialise a Git repository yet. Your files
-are already separated by responsibility, so both can be introduced later without
-rewriting the scientific calculations.
+| File | What you should look for |
+|---|---|
+| `run_finite.py` | The first completed sequence, task I1 |
+| `records.py` | The unchanged common parser and measurement contract |
+| `readers.py` | R1/R2: JSON and JSON Lines alongside the original CSV example |
+| `calibration.py` | C1: copy a record rather than change the raw dictionary |
+| `analysis.py` | E1/S1/S2: exploration and separate physical-series statistics |
+| `storage.py` | W1/W2: finite snapshot writers |
+| `logging_service.py` | L1: console plus append-only file messages |
+| `configuration.py` | X1/X2: exact schema, nested copies, path resolution and safety |
+| `processing.py` | X3: calculations with explicit inputs and no external effects |
+| `run.py` | X4: the configured entry point |
 
-## 5. Check your work when you are ready
+Each implemented task is labelled `SOLUTION` in its function/docstring.
+`SOLUTIONS.md` walks you through every task and explains why the code is written
+this way. It is addressed to you as the reader, not to a course administrator.
 
-The supplied working examples have a small optional check suite:
+`STUDENT_GUIDE.md` and `EXTENSION_1.md` retain the original assignment wording for
+comparison. Their first-run/stub descriptions refer to the student starter, not
+to this solved copy. `NEXT_STEP.md` still describes a **future** streaming stage;
+an infinite simulator is not a missing solution to this assignment.
+
+## 5. Check the solution
+
+Run every supplied and added check:
 
 ```bash
-python -m unittest discover -s checks -p "test_*.py" -v
+python -m unittest discover -s checks -p "*.py" -v
 ```
 
-The task examples are separate:
+Expected result for the distributed solution: **76 tests, all passed, zero skipped**.
+The individual groups are 12 original baseline checks, 20 original exercise checks,
+and 44 extra regression/integration checks. The original exercise runner still
+knows how to skip `NotImplementedError`, but the completed functions do not raise it.
+A skip would mean you are no longer running the fully completed reference.
 
-```bash
-python -m unittest discover -s checks -p "exercise_*.py" -v
-```
+Tests use temporary directories and do not overwrite your `data/` or `output/`.
+They include complete command-line runs with CSV, JSON and JSON Lines, disabled
+calibration, an empty selection, wrong configuration, missing/corrupt files,
+path collisions, input preservation, repeat logging and a different working directory.
 
-At the beginning, task checks report `skipped` and the corresponding task ID. This
-means **not implemented**, not passed. As you complete a task, its checks become
-active. Passing these examples is a starting point; also try your own edge cases.
+## 6. Try three small changes
+
+First, switch `input.format` to `json` and `input.path` to `../data/readings.json`
+in a copy of the configuration. The selected calculations should stay the same.
+
+Second, set `calibration.enabled` to `false`. The selected mean should become
+21.0 and `calibration_applied` should be false. Coefficients remain required and
+validated even when you do not use them.
+
+Third, set `selection.room` to a name absent from the data. The command should
+succeed with an empty CSV (header only), count 0, and `null` numerical statistics.
+It must not silently fall back to another sensor.
+
+A relative **command-line config path** starts at your terminal's working directory.
+Relative **paths inside that config file** start at the config file's own directory.
+The default config is located beside `run.py`, independently of your working directory.
+
+## 7. Boundaries to keep in mind
+
+Everything here processes finite data. A function accepting `Iterable` is not
+automatically suitable for an infinite source. File readers and the pipeline
+retain lists, whole-dataset summaries require an end, and snapshot writers replace
+files. There is no sleeping, background acquisition or hidden live service.
+
+Path collision checks resolve ordinary aliases and symbolic links. They are
+teaching safeguards, not a security sandbox; hard links and filesystem races are
+not addressed. Writes are not transactional: a failed second write can leave
+one output updated and another old. Logging can also fail if its destination is
+unwritable. These limitations are deliberate later engineering topics.
+
+The input units are C, %, and hPa. There is no unit conversion, calibration fitting,
+uncertainty propagation, outlier removal, duplicate rejection or timestamp sorting.
+Calibration coefficients apply only to the selected series. Do not reuse a
+laboratory-temperature correction for another station or physical quantity without
+making that a justified, explicit choice.
