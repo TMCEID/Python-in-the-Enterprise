@@ -1,59 +1,79 @@
-"""Start here: a deliberately small, finite, uncalibrated demonstration.
+"""SOLUTION X4: run the configured, finite sensor-data pipeline.
 
-Run `python run.py` from the project folder. It works before you solve any task.
-Read the comments in main() to find where your completed pieces will connect.
+Run: python run.py [config/example.json]
+For the earlier, explicit-settings solution, first read/run run_finite.py.
 """
+import argparse
 import logging
-import sys
 from pathlib import Path
 
-from analysis import basic_summary, select_series
+from analysis import explore_data, summarise_by_series
+from configuration import load_config
 from logging_service import configure_logging
+from processing import process_readings
 from readers import read_data
-from storage import save_json
+from records import UNITS
+from storage import save_csv, save_json
 
-# Paths start beside this script, not in whichever directory your terminal uses.
+# This default is anchored to the script. An explicit CLI path is relative to cwd.
 ROOT = Path(__file__).resolve().parent
 LOGGER = logging.getLogger(__name__)
 
-# These intentionally visible choices become a JSON configuration in Extension 1.
-INPUT_PATH = ROOT / "data" / "tiny.csv"
-INPUT_FORMAT = "csv"
-SELECTION = {"room": "laboratory", "sensor_id": "station-01", "metric": "temperature"}
-OUTPUT_PATH = ROOT / "output" / "baseline.json"
 
+def main(config_path: Path = ROOT / "config" / "example.json") -> None:
+    """Load settings once; keep I/O effects around, not inside, the pure calculation."""
+    # Validate/collision-check BEFORE opening a log or any output snapshot.
+    config = load_config(config_path)
+    configure_logging(config["logging"]["level"], config["logging"]["path"])
+    LOGGER.info("Loaded configuration: %s", Path(config_path).resolve())
 
-def main() -> None:
-    """Read -> select -> summarise -> save. Keep the order visible and easy to edit."""
-    configure_logging()
-    readings = read_data(INPUT_PATH, INPUT_FORMAT)
-    LOGGER.info("Read %d records from %s", len(readings), INPUT_PATH.name)
+    LOGGER.info("Reading %s input: %s", config["input"]["format"], config["input"]["path"])
+    raw_readings = read_data(config["input"]["path"], config["input"]["format"])
+    exploration = explore_data(raw_readings)
+    raw_summaries = summarise_by_series(raw_readings)
+    LOGGER.info("Read %d raw records in %d distinct series", len(raw_readings),
+                len(exploration["series"]))
 
-    # After E1, inspect all readings here, before you narrow the data to one series.
-    selected = select_series(readings, **SELECTION)
-    LOGGER.info("Selected %d records for %s", len(selected), SELECTION)
+    # Pure processing receives values/settings, not filenames or loggers.
+    result = process_readings(raw_readings, config["selection"], config["calibration"])
+    LOGGER.info("Selected %d records for %s", len(result["readings"]), config["selection"])
+    if result["calibration_applied"]:
+        LOGGER.info("Calibration enabled: scale=%s, offset=%s",
+                    config["calibration"]["scale"], config["calibration"]["offset"])
+    else:
+        LOGGER.info("Calibration disabled; selected values remain raw.")
+    if not result["readings"]:
+        LOGGER.warning("Selection is empty; saving no readings and undefined statistics.")
 
-    # After C1, build a NEW calibrated list here; never modify readings in place.
-    # This baseline deliberately does not call the unfinished calibration task.
-    LOGGER.warning("Baseline only: calibration is NOT applied.")
-    values = [reading["value"] for reading in selected]
-    summary = basic_summary(values)
-    print("Uncalibrated summary:", summary)
-
-    # A small envelope records what this result means; False is not a placeholder.
-    save_json(OUTPUT_PATH, {"calibration_applied": False, "series": SELECTION,
-                            "readings": selected, "summary": summary})
-    LOGGER.info("Saved %s", OUTPUT_PATH)
-    # After W1, also save your processed readings as a separate CSV snapshot.
+    # Keep raw exploration separate from the selected, possibly calibrated summary.
+    # Paths become strings only where they are deliberately included as JSON metadata.
+    report = {
+        "source": {"path": str(config["input"]["path"]), "format": config["input"]["format"]},
+        "series": {**config["selection"], "unit": UNITS[config["selection"]["metric"]]},
+        "calibration_applied": result["calibration_applied"],
+        "calibration": config["calibration"].copy(),
+        "summary": result["summary"],
+        "raw_exploration": exploration,
+        "raw_series_summaries": raw_summaries,
+    }
+    save_csv(config["output"]["readings_path"], result["readings"])
+    save_json(config["output"]["summary_path"], report)
+    LOGGER.info("Saved processed readings: %s", config["output"]["readings_path"])
+    LOGGER.info("Saved summary and raw exploration: %s", config["output"]["summary_path"])
+    label = "Calibrated" if result["calibration_applied"] else "Uncalibrated"
+    print(f"{label} summary:", result["summary"])
 
 
 if __name__ == "__main__":
-    # Reject extra arguments rather than pretend the future configuration mode works.
-    if len(sys.argv) > 1:
-        raise SystemExit("Run only: python run.py. Configuration arguments are your X4 task.")
-    # Imports remain quiet. A failed run has a nonzero exit code, not a false success.
+    # Imports remain quiet; parsing command-line options belongs to script execution.
+    parser = argparse.ArgumentParser(description="Process one finite sensor dataset.")
+    parser.add_argument("config", nargs="?", type=Path,
+                        default=ROOT / "config" / "example.json",
+                        help="JSON settings file (default: config/example.json beside this script)")
+    args = parser.parse_args()
     try:
-        main()
-    except (OSError, ValueError, NotImplementedError) as error:
+        main(args.config)
+    except (OSError, ValueError) as error:
+        # Fail visibly and return a nonzero exit code; do not invent a success result.
         LOGGER.error("Run stopped: %s", error)
         raise SystemExit(1) from error
