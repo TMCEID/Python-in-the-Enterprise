@@ -1,32 +1,25 @@
-"""SOLUTION X4: run the configured, finite sensor-data pipeline.
+"""The previous finite workflow, moved out of run.py without changing its calculation.
 
-Run: python run.py [config/example.json]
-For the earlier, explicit-settings solution, first read/run run_finite.py.
+A file still contains a finite dataset. Do not pass an infinite generator to the
+list-building functions below. The new run.py chooses this or the streaming path.
 """
-import argparse
+from datetime import datetime, timezone
 import logging
-from pathlib import Path
-
 from analysis import explore_data, summarise_by_series
-from configuration import load_config
-from logging_service import configure_logging
 from processing import process_readings
 from readers import read_data
 from records import UNITS
 from storage import save_csv, save_json
+from recording import write_snapshot
+from streaming import build_snapshot
+from trend_analysis import add_trends, instant
+from visualisation_config import DEFAULTS, file_snapshot_path
 
-# This default is anchored to the script. An explicit CLI path is relative to cwd.
-ROOT = Path(__file__).resolve().parent
 LOGGER = logging.getLogger(__name__)
 
 
-def main(config_path: Path = ROOT / "config" / "example.json") -> None:
-    """Load settings once; keep I/O effects around, not inside, the pure calculation."""
-    # Validate/collision-check BEFORE opening a log or any output snapshot.
-    config = load_config(config_path)
-    configure_logging(config["logging"]["level"], config["logging"]["path"])
-    LOGGER.info("Loaded configuration: %s", Path(config_path).resolve())
-
+def run_files(config: dict) -> None:
+    """Read, explore, select, calibrate and save exactly as in the previous stage."""
     LOGGER.info("Reading %s input: %s", config["input"]["format"], config["input"]["path"])
     raw_readings = read_data(config["input"]["path"], config["input"]["format"])
     exploration = explore_data(raw_readings)
@@ -64,16 +57,18 @@ def main(config_path: Path = ROOT / "config" / "example.json") -> None:
     print(f"{label} summary:", result["summary"])
 
 
-if __name__ == "__main__":
-    # Imports remain quiet; parsing command-line options belongs to script execution.
-    parser = argparse.ArgumentParser(description="Process one finite sensor dataset.")
-    parser.add_argument("config", nargs="?", type=Path,
-                        default=ROOT / "config" / "example.json",
-                        help="JSON settings file (default: config/example.json beside this script)")
-    args = parser.parse_args()
-    try:
-        main(args.config)
-    except (OSError, ValueError) as error:
-        # Fail visibly and return a nonzero exit code; do not invent a success result.
-        LOGGER.error("Run stopped: %s", error)
-        raise SystemExit(1) from error
+    # New visualisation boundary: sort copies by time and keep only a display window.
+    # The existing report still describes ALL selected file records.
+    view = config.get("visualisation", DEFAULTS)
+    ordered = sorted(result["readings"], key=lambda row: instant(row["time"]))
+    window = ordered[-view["file_window_size"]:]
+    snapshot = build_snapshot(window, config["selection"], config["calibration"],
+                              view["file_window_size"])
+    snapshot = add_trends(snapshot, view["moving_average_samples"])
+    snapshot.update(schema_version=1, source_mode="files", status="completed",
+                    published_at=datetime.now(timezone.utc).isoformat(),
+                    records_saved=len(raw_readings), selected_records=len(ordered))
+    destination = file_snapshot_path(config)
+    write_snapshot(destination, snapshot)
+    print(f'Dashboard snapshot: {destination}', flush=True)
+    print(f'View: python -m streamlit run dashboard.py --server.address=127.0.0.1 -- "{destination}"', flush=True)
