@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from math import isfinite
 
 # These are the only input units in this first iteration. No conversion is hidden.
-UNITS = {"temperature": "C", "humidity": "%", "pressure": "hPa"}
+UNITS = {"temperature": "C", "humidity": "%", "pressure": "hPa", "particle_count": "ug/m3"}
 FIELDS = ("time", "room", "sensor_id", "metric", "value", "unit")
 
 

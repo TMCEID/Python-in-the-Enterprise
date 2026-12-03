@@ -1,0 +1,53 @@
+{
+  "mode": "simulation",
+  "simulation": {
+    "max_readings": null,
+    "sensors": [
+      {"room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "interval_seconds": 1.0, "mean": 21.4, "noise_std": 0.25, "seed": 101},
+      {"room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "interval_seconds": 2.0, "mean": 46.0, "noise_std": 1.2, "seed": 102},
+      {"room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "particle_count", "interval_seconds": 2.0, "mean": 12.5, "noise_std": 2.0, "seed": 103},
+      {"room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "interval_seconds": 3.0, "mean": 1013.2, "noise_std": 0.35, "seed": 104},
+
+      {"room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "interval_seconds": 1.0, "mean": 23.2, "noise_std": 0.4, "seed": 201},
+      {"room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "interval_seconds": 2.0, "mean": 58.0, "noise_std": 2.0, "seed": 202},
+      {"room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "particle_count", "interval_seconds": 2.0, "mean": 34.0, "noise_std": 4.5, "seed": 203},
+      {"room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "interval_seconds": 3.0, "mean": 1013.0, "noise_std": 0.35, "seed": 204},
+
+      {"room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "interval_seconds": 1.0, "mean": 19.3, "noise_std": 0.2, "seed": 301},
+      {"room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "interval_seconds": 2.0, "mean": 48.0, "noise_std": 1.0, "seed": 302},
+      {"room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "particle_count", "interval_seconds": 2.0, "mean": 8.5, "noise_std": 1.5, "seed": 303},
+      {"room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "interval_seconds": 3.0, "mean": 1013.3, "noise_std": 0.3, "seed": 304},
+
+      {"room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "interval_seconds": 1.0, "mean": 20.1, "noise_std": 0.25, "seed": 401},
+      {"room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "interval_seconds": 2.0, "mean": 44.0, "noise_std": 1.1, "seed": 402},
+      {"room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "particle_count", "interval_seconds": 2.0, "mean": 16.0, "noise_std": 2.5, "seed": 403},
+      {"room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "interval_seconds": 3.0, "mean": 1013.1, "noise_std": 0.35, "seed": 404},
+
+      {"room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "interval_seconds": 1.0, "mean": 24.1, "noise_std": 0.35, "seed": 501},
+      {"room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "interval_seconds": 2.0, "mean": 72.0, "noise_std": 2.5, "seed": 502},
+      {"room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "particle_count", "interval_seconds": 2.0, "mean": 10.0, "noise_std": 1.8, "seed": 503},
+      {"room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "interval_seconds": 3.0, "mean": 1012.9, "noise_std": 0.35, "seed": 504}
+    ]
+  },
+  "recording": {
+    "directory": "../output/sessions",
+    "fsync": false
+  },
+  "stream": {
+    "window_size": 60
+  },
+  "selection": {
+    "room": "Living Room",
+    "sensor_id": "ENV-LR-01",
+    "metric": "temperature"
+  },
+  "calibration": {
+    "enabled": false,
+    "scale": 1.0,
+    "offset": 0.0
+  },
+  "logging": {
+    "level": "INFO",
+    "path": "../output/house_heatmap.log"
+  }
+}
