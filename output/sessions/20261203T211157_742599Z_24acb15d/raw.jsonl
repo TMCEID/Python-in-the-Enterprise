@@ -1,0 +1,10 @@
+{"time": "2026-12-03T21:11:58.757807+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.963977417605516}
+{"time": "2026-12-03T21:11:59.757714+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.95677409991712}
+{"time": "2026-12-03T21:12:00.757904+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.972171034608085}
+{"time": "2026-12-03T21:12:01.757761+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 21.175495931274718}
+{"time": "2026-12-03T21:12:02.757901+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.96810292905428}
+{"time": "2026-12-03T21:12:03.758043+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.62566164641476}
+{"time": "2026-12-03T21:12:04.758114+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 21.08307958601693}
+{"time": "2026-12-03T21:12:04.761928+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "humidity", "unit": "%", "value": 46.49860845104087}
+{"time": "2026-12-03T21:12:05.757785+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.933165630375708}
+{"time": "2026-12-03T21:12:06.757974+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.9457603289637}

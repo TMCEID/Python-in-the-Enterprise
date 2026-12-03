@@ -1,0 +1,74 @@
+{
+  "series": {
+    "room": "laboratory",
+    "sensor_id": "station-01",
+    "metric": "temperature",
+    "unit": "C"
+  },
+  "points": [
+    {
+      "time": "2026-12-03T21:08:19.329673+00:00",
+      "value": 20.638174879343055
+    },
+    {
+      "time": "2026-12-03T21:08:19.529787+00:00",
+      "value": 21.10474117773727
+    },
+    {
+      "time": "2026-12-03T21:08:19.729940+00:00",
+      "value": 20.951828942983223
+    },
+    {
+      "time": "2026-12-03T21:08:19.929990+00:00",
+      "value": 20.964675535542977
+    },
+    {
+      "time": "2026-12-03T21:08:20.129995+00:00",
+      "value": 21.04955062060872
+    }
+  ],
+  "summary": {
+    "count": 5,
+    "mean": 20.941794231243048,
+    "minimum": 20.638174879343055,
+    "maximum": 21.10474117773727,
+    "median": 20.964675535542977,
+    "sample_sd": 0.18095034346144787
+  },
+  "window_capacity": 5,
+  "calibration_applied": true,
+  "calibration": {
+    "enabled": true,
+    "scale": 1.02,
+    "offset": -0.4
+  },
+  "analysis": {
+    "moving_average_samples": 5,
+    "moving_average": [
+      20.638174879343055,
+      20.87145802854016,
+      20.898248333354516,
+      20.914855133901632,
+      20.941794231243048
+    ],
+    "trend": {
+      "slope_per_minute": 20.47271163208575,
+      "value_at_start": 20.805239879809594,
+      "fitted_values": [
+        20.805239879809594,
+        20.873521150068648,
+        20.941815727590264,
+        21.010075160290242,
+        21.078319238456498
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_mode": "simulation",
+  "status": "completed",
+  "records_saved": 10,
+  "selected_records": 10,
+  "started_at": "2026-12-03T21:08:18.125330+00:00",
+  "published_at": "2026-12-03T21:08:20.135521+00:00",
+  "expected_interval_seconds": 0.2
+}

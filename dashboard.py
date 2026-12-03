@@ -25,6 +25,12 @@ from heatmap_support import (
     render_interactive_heatmap_html,
     resolve_room_temperatures,
 )
+from temperature_prediction import (
+    DEFAULT_MODEL_PATH,
+    predict_dashboard_rooms,
+    train_from_generators,
+)
+from temperature_prediction.features import _parse_iso_time
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Room sensors", layout="wide")
@@ -60,6 +66,21 @@ with st.sidebar:
     show_heatmap = st.checkbox("Show whole-house environmental map", value=True, key="show_heatmap")
     plan_choice = st.selectbox("Floorplan layout", list(FLOORPLANS.keys()), key="heatmap_plan")
     show_sensor_labels = st.checkbox("Show room names & values", value=True, key="show_sensor_labels")
+
+    st.divider()
+    st.header("AI temperature prediction")
+    show_ai = st.checkbox("Show AI prediction & room warnings", value=True, key="show_ai_prediction")
+    ai_low_threshold = st.number_input(
+        "Low temperature warning below (°C)",
+        min_value=-50.0,
+        max_value=50.0,
+        value=19.0,
+        step=0.5,
+        key="ai_low_threshold",
+    )
+    if st.button("Retrain AI model on generators", key="ai_retrain_btn"):
+        _, gen_metrics = train_from_generators(save_path=DEFAULT_MODEL_PATH)
+        st.success(f"AI model retrained (eval MAE: {gen_metrics['mae']:.3f} °C)")
     st.caption("Pause affects this browser only. It does not stop the collector.")
 
 # Changing the source must never show cached data from a different session.
@@ -137,6 +158,98 @@ def render_house_heatmap(snapshot: dict):
             for s in sensors
         ]
         st.dataframe(display_rows, use_container_width=True, hide_index=True)
+    return sensors
+
+
+def render_ai_predictions(snapshot: dict, floorplan_sensors: list[dict] | None) -> None:
+    """Render per-room AI next-temperature forecasts, real comparisons, and low-temp warnings."""
+    st.divider()
+    st.subheader("AI temperature prediction & room warnings")
+    room_statuses = predict_dashboard_rooms(
+        snapshot,
+        path,
+        floorplan_sensors,
+        low_temp_threshold=ai_low_threshold,
+    )
+    if not room_statuses:
+        st.info("No temperature data available for AI prediction yet.")
+        return
+
+    warnings = [r for r in room_statuses if r["is_warning"]]
+    if warnings:
+        names = ", ".join(f"{r['room']} ({r['sensor_id']})" for r in warnings)
+        st.warning(
+            f"WARNING — Low temperature detected in: {names} "
+            f"(threshold: {ai_low_threshold:.1f} °C)"
+        )
+    else:
+        st.success(
+            f"OK — All {len(room_statuses)} room(s) are at or above {ai_low_threshold:.1f} °C"
+        )
+
+    for start in range(0, len(room_statuses), 3):
+        chunk = room_statuses[start : start + 3]
+        cols = st.columns(len(chunk))
+        for col, room_info in zip(cols, chunk):
+            with col:
+                badge = "WARNING" if room_info["is_warning"] else "OK"
+                st.markdown(f"**{room_info['room']}** (`{room_info['sensor_id']}`) — `{badge}`")
+                st.write(
+                    f"Real: **{room_info['latest_temperature']:.2f} °C** · "
+                    f"AI Predicted Next: **{room_info['next_temperature']:.2f} °C** "
+                    f"({room_info['delta_vs_real']:+.2f} °C)"
+                )
+                if room_info["is_warning"]:
+                    st.warning(room_info["status_reason"])
+                else:
+                    st.info(room_info["status_reason"])
+
+    table_rows = [
+        {
+            "Room": r["room"],
+            "Sensor": r["sensor_id"],
+            "Status": r["status"],
+            "Real Temp [°C]": round(r["latest_temperature"], 3),
+            "AI Predicted Next [°C]": round(r["next_temperature"], 3),
+            "Prev AI Predicted [°C]": (
+                None if r["last_step_predicted"] is None else round(r["last_step_predicted"], 3)
+            ),
+            "Abs Error [°C]": (
+                None if r["last_step_error"] is None else round(r["last_step_error"], 3)
+            ),
+            "Humidity [%]": (
+                None if r["latest_humidity"] is None else round(r["latest_humidity"], 2)
+            ),
+            "Pressure [hPa]": (
+                None if r["latest_pressure"] is None else round(r["latest_pressure"], 2)
+            ),
+            "Source": r.get("data_source", "—"),
+            "Check": r["status_reason"],
+        }
+        for r in room_statuses
+    ]
+    st.dataframe(table_rows, use_container_width=True, hide_index=True)
+
+    rooms_with_history = [r for r in room_statuses if len(r.get("points", [])) >= 2]
+    if rooms_with_history:
+        labels = [f"{r['room']} ({r['sensor_id']})" for r in rooms_with_history]
+        selected_label = st.selectbox("Compare Real vs AI Predicted over time", labels, index=0, key="ai_room_chart_select")
+        chosen = rooms_with_history[labels.index(selected_label)]
+        chart_data = {
+            "Time (UTC)": [_parse_iso_time(p["time"]) for p in chosen["points"]],
+            "Real Temperature (°C)": [p["actual"] for p in chosen["points"]],
+            "AI Predicted (°C)": [p["predicted"] for p in chosen["points"]],
+        }
+        st.line_chart(
+            chart_data,
+            x="Time (UTC)",
+            y=["Real Temperature (°C)", "AI Predicted (°C)"],
+            x_label="Recorded time",
+            y_label="Temperature (°C)",
+            height=300,
+        )
+        if chosen["walk_forward_mae"] is not None:
+            st.caption(f"Walk-forward MAE for {chosen['room']}: {chosen['walk_forward_mae']:.3f} °C")
 
 
 @st.fragment(run_every=None if paused else interval)
@@ -234,8 +347,20 @@ def display_snapshot():
                f'Raw records at publication: {snapshot.get("records_saved", "unknown")} | '
                f'Selected records: {snapshot.get("selected_records", "unknown")}')
 
+    floorplan_sensors = None
     if show_heatmap:
-        render_house_heatmap(snapshot)
+        floorplan_sensors = render_house_heatmap(snapshot)
+
+    if show_ai:
+        if floorplan_sensors is None:
+            live_sensors = read_session_room_sensors(path)
+            floorplan_sensors = resolve_room_temperatures(
+                snapshot,
+                plan_name=plan_choice,
+                previous_temps=st.session_state.get("prev_room_temps", {}),
+                live_session_sensors=live_sensors,
+            )
+        render_ai_predictions(snapshot, floorplan_sensors)
 
     with st.expander("Window data and snapshot metadata"):
         st.dataframe(columns)
