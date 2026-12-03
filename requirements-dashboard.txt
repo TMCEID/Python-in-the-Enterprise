@@ -1,3 +1,7 @@
 # The collector still uses only the standard library.
 # Install only for the optional browser program, in a Python 3.11+ environment.
 streamlit>=1.37,<2
+
+#.\.venv\Scripts\python.exe run.py config/house_heatmap_live.json
+#.\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address=127.0.0.1
+
