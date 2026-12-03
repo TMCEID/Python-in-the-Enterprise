@@ -6,7 +6,11 @@ every function can be tested without a browser or a running sensor.
 Input convention: a *sensor* is one room's latest values, the same dictionary
 that heatmap_support.resolve_room_temperatures() returns:
     {"room": "Kitchen", "temp": 22.1, "humidity": 54.0, "particle_count": 34.0, ...}
-Missing measurements are None and are skipped, never treated as zero.
+Missing measurements are None and are skipped, never treated as zero. A reading
+that is not a usable number (text, NaN, a negative particle count...) is treated
+as missing too and reported in the room's "problems" list, so one faulty sensor
+cannot break the whole view. measured_only() turns "not measured by a live
+sensor" into None, so demo/estimated values never raise a warning.
 
 The mold and air-quality scales are simple teaching heuristics, not medical or
 building-science standards. All thresholds are constants below so the group can
@@ -51,6 +55,29 @@ def _finite(value, name: str) -> float:
 
 def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
+
+
+def _valid(value, name: str, problems: list, minimum: float | None = None):
+    """Return value as a float, or None (and note the problem) if it is unusable."""
+    if value is None:
+        return None
+    try:
+        number = _finite(value, name)
+    except ValueError:
+        problems.append(name)
+        return None
+    if minimum is not None and number < minimum:
+        problems.append(name)
+        return None
+    return number
+
+
+def _safe(function, *args):
+    """Call a calculation; None if the inputs are outside what it can handle."""
+    try:
+        return function(*args)
+    except (ValueError, ArithmeticError):  # ArithmeticError: overflow, division by zero
+        return None
 
 
 def apparent_temperature(temp_c: float, humidity_pct: float) -> float:
@@ -108,21 +135,28 @@ def mold_level(percent: float) -> dict:
 
 
 def room_status(sensor: dict) -> dict:
-    """All derived values for one room. Unavailable inputs become None."""
-    temp, humidity = sensor.get("temp"), sensor.get("humidity")
-    particles = sensor.get("particle_count")
+    """All derived values for one room. Unavailable or unusable inputs become None."""
+    problems: list[str] = []
+    temp = _valid(sensor.get("temp"), "temperature", problems)
+    humidity = _valid(sensor.get("humidity"), "humidity", problems)
+    particles = _valid(sensor.get("particle_count"), "particle concentration",
+                       problems, minimum=0.0)
 
     feels = None
     mold = None
     if temp is not None and humidity is not None:
-        feels = round(apparent_temperature(temp, humidity), 1)
-        mold = mold_risk_percent(temp, humidity)
+        feels = _safe(apparent_temperature, temp, humidity)
+        if feels is None:
+            problems.append("temperature/humidity out of range")
+        else:
+            feels = round(feels, 1)
+        mold = _safe(mold_risk_percent, temp, humidity)
     particle = particle_level(particles) if particles is not None else None
     mold_info = mold_level(mold) if mold is not None else None
 
     severities = [x["severity"] for x in (particle, mold_info) if x is not None]
     return {
-        "room": sensor["room"],
+        "room": sensor.get("room", "Unknown room"),
         "temp": temp,
         "humidity": humidity,
         "particle_count": particles,
@@ -131,6 +165,7 @@ def room_status(sensor: dict) -> dict:
         "mold": mold_info,
         "particles": particle,
         "severity": max(severities, default=0),
+        "problems": problems,
     }
 
 
@@ -166,12 +201,52 @@ def house_summary(sensors: list[dict]) -> dict:
     averages only rooms that also report humidity. Both are None if no room
     qualifies, so the page can show a dash instead of an invented number.
     """
-    temps = [s["temp"] for s in sensors if s.get("temp") is not None]
-    feels = [apparent_temperature(s["temp"], s["humidity"]) for s in sensors
-             if s.get("temp") is not None and s.get("humidity") is not None]
+    temps: list[float] = []
+    feels: list[float] = []
+    for sensor in sensors:
+        ignored: list[str] = []
+        temp = _valid(sensor.get("temp"), "temperature", ignored)
+        humidity = _valid(sensor.get("humidity"), "humidity", ignored)
+        if temp is None:
+            continue
+        temps.append(temp)
+        if humidity is not None:
+            value = _safe(apparent_temperature, temp, humidity)
+            if value is not None:
+                feels.append(value)
     return {
         "avg_temp": round(sum(temps) / len(temps), 1) if temps else None,
         "avg_feels_like": round(sum(feels) / len(feels), 1) if feels else None,
         "rooms_with_temperature": len(temps),
         "rooms_total": len(sensors),
     }
+
+
+def measured_only(sensors: list[dict]) -> list[dict]:
+    """Copy of `sensors` where only values from a live sensor are kept.
+
+    heatmap_support.resolve_room_temperatures() fills gaps with fixed demo values
+    and an "Estimated gradient" temperature so the floorplan always has colours.
+    That is right for a picture, wrong for a warning: a made-up humidity must
+    never produce a mold alert. A value is kept when
+    - temp: the room has a live temperature (is_live);
+    - humidity / particle_count: the metric appears in the room's live "stats".
+    Everything else becomes None. A sensor without an "is_live" key is plain
+    measured data and is returned unchanged.
+    """
+    result = []
+    for sensor in sensors:
+        if "is_live" not in sensor:
+            result.append(sensor)
+            continue
+        measured = sensor.get("stats") or {}
+        clean = dict(sensor)
+        if not sensor["is_live"]:
+            clean["temp"] = None
+            if "temperature" in clean:
+                clean["temperature"] = None
+        for key in ("humidity", "particle_count"):
+            if key not in measured:
+                clean[key] = None
+        result.append(clean)
+    return result

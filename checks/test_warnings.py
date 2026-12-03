@@ -3,6 +3,7 @@
 Run from the project folder:
     python -m unittest discover -s checks -p "test_warnings.py" -v
 """
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -11,7 +12,7 @@ from unittest.mock import MagicMock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import warnings_support as ws  # noqa: E402
-from heatmap_support import resolve_room_temperatures  # noqa: E402
+from heatmap_support import FLOORPLANS, resolve_room_temperatures  # noqa: E402
 
 
 def room(name, temp=21.0, humidity=45.0, particles=10.0):
@@ -156,6 +157,98 @@ class AlertsAndSummaryTests(unittest.TestCase):
         self.assertIsNotNone(summary["avg_feels_like"])
 
 
+class RobustnessTests(unittest.TestCase):
+    """One faulty reading must never break the other rooms or the whole view."""
+
+    def test_unusable_readings_become_none_and_are_reported(self):
+        for bad in (-5.0, float("nan"), float("inf"), "abc", True):
+            with self.subTest(bad=bad):
+                status = ws.room_status(room("Kitchen", particles=bad))
+                self.assertIsNone(status["particle_count"])
+                self.assertIsNone(status["particles"])
+                self.assertEqual(status["problems"], ["particle concentration"])
+                self.assertIsNotNone(status["mold_risk"])      # the rest still works
+
+    def test_extreme_temperature_does_not_crash(self):
+        status = ws.room_status(room("A", temp=-237.8, humidity=50.0))  # exp() overflows
+        self.assertIsNone(status["feels_like"])
+        self.assertIn("temperature/humidity out of range", status["problems"])
+
+    def test_a_faulty_sensor_does_not_hide_the_alerts_of_other_rooms(self):
+        sensors = [room("Broken", temp="x", humidity=float("nan"), particles=-1.0),
+                   room("Kitchen", particles=62.0)]
+        alerts = ws.collect_alerts(sensors)
+        self.assertEqual([(a["room"], a["kind"]) for a in alerts], [("Kitchen", "particles")])
+
+    def test_house_summary_skips_unusable_rooms(self):
+        summary = ws.house_summary([room("A", temp=20.0), room("B", temp=float("nan")),
+                                    room("C", temp=22.0, humidity="wet")])
+        self.assertEqual(summary["avg_temp"], 21.0)
+        self.assertEqual(summary["rooms_with_temperature"], 2)
+        self.assertEqual(summary["rooms_total"], 3)
+
+
+class MeasuredOnlyTests(unittest.TestCase):
+    """Demo and estimated values must never raise a warning."""
+
+    @staticmethod
+    def live_room(name, measured, **values):
+        sensor = {"room": name, "temp": 22.0, "humidity": 80.0, "particle_count": 60.0,
+                  "is_live": True, "stats": {m: {"min": 0, "mean": 0, "max": 0} for m in measured}}
+        sensor.update(values)
+        return sensor
+
+    def test_unmeasured_metrics_of_a_live_room_become_none(self):
+        (clean,) = ws.measured_only([self.live_room("Kitchen", ["temperature"])])
+        self.assertEqual(clean["temp"], 22.0)
+        self.assertIsNone(clean["humidity"])
+        self.assertIsNone(clean["particle_count"])
+
+    def test_measured_metrics_are_kept(self):
+        (clean,) = ws.measured_only(
+            [self.live_room("Kitchen", ["temperature", "humidity", "particle_count"])])
+        self.assertEqual((clean["temp"], clean["humidity"], clean["particle_count"]),
+                         (22.0, 80.0, 60.0))
+
+    def test_room_without_live_temperature_loses_its_estimated_temperature(self):
+        sensor = self.live_room("Hall", [], is_live=False, temperature=22.0)
+        (clean,) = ws.measured_only([sensor])
+        self.assertIsNone(clean["temp"])
+        self.assertIsNone(clean["temperature"])
+
+    def test_plain_data_without_is_live_is_returned_unchanged(self):
+        sensors = [room("A")]
+        self.assertEqual(ws.measured_only(sensors), sensors)
+
+    def test_input_is_not_modified(self):
+        sensor = self.live_room("Kitchen", ["temperature"])
+        ws.measured_only([sensor])
+        self.assertEqual(sensor["humidity"], 80.0)
+
+    def test_live_kitchen_with_only_a_thermometer_raises_no_made_up_alerts(self):
+        # Reproduces the merge problem: demo humidity 54 / particles 34 for the kitchen.
+        live = {"kitchen": {"temp": 22.0, "sensor_id": "K1",
+                            "stats": {"temperature": {"min": 22, "mean": 22, "max": 22}}}}
+        sensors = resolve_room_temperatures(None, live_session_sensors=live)
+        self.assertTrue(ws.collect_alerts(sensors))                       # demo values alone alert
+        measured = ws.measured_only(sensors)
+        self.assertEqual(ws.collect_alerts(measured), [])
+        summary = ws.house_summary(measured)
+        self.assertEqual(summary["rooms_with_temperature"], 1)
+        self.assertEqual(summary["avg_temp"], 22.0)
+        self.assertIsNone(summary["avg_feels_like"])                      # no humidity measured
+
+
+class ConfigGuardTests(unittest.TestCase):
+    def test_live_house_config_simulates_particles_in_every_room(self):
+        config = json.loads((Path(__file__).resolve().parent.parent
+                             / "config" / "house_heatmap_live.json").read_text(encoding="utf-8"))
+        with_particles = {s["room"] for s in config["simulation"]["sensors"]
+                          if s["metric"] == "particle_count"}
+        rooms = {r["name"] for r in FLOORPLANS["Apartment (5 rooms)"]["rooms"]}
+        self.assertEqual(with_particles, rooms)
+
+
 class ViewSmokeTests(unittest.TestCase):
     """Run the drawing functions against a stand-in for Streamlit."""
 
@@ -189,6 +282,114 @@ class ViewSmokeTests(unittest.TestCase):
         sensors = [{"room": "A", "temp": None, "humidity": None, "particle_count": None}]
         self.view.render_header(sensors)
         self.view.render_warnings(sensors)  # must not raise
+
+
+    def test_no_measurements_says_so_instead_of_all_clear(self):
+        sensors = [{"room": "A", "temp": None, "humidity": None, "particle_count": None}]
+        self.view.render_warnings(sensors)
+        self.st.info.assert_called_once()
+        self.st.success.assert_not_called()
+
+    def test_rooms_without_data_are_named(self):
+        sensors = [room("A"), {"room": "B", "temp": None, "humidity": None, "particle_count": None}]
+        self.view.render_warnings(sensors)
+        captions = " ".join(str(c.args[0]) for c in self.st.caption.call_args_list)
+        self.assertIn("No measurements from: B", captions)
+
+    def test_unusable_readings_are_reported_not_raised(self):
+        self.view.render_warnings([room("A", particles=-3.0)])
+        captions = " ".join(str(c.args[0]) for c in self.st.caption.call_args_list)
+        self.assertIn("Ignored unusable readings: A (particle concentration)", captions)
+
+    def test_section_draws_header_and_two_tabs_with_fixed_labels(self):
+        self.st.tabs.side_effect = lambda labels: [MagicMock() for _ in labels]
+        predictions = MagicMock()
+        live = {"is_live": True, "stats": {"temperature": {}, "humidity": {}, "particle_count": {}}}
+        self.view.render_warnings_section([dict(room("Kitchen", particles=62.0), **live)],
+                                          predictions)
+        self.st.tabs.assert_called_once_with(["AI prediction", "Warnings"])
+        predictions.assert_called_once_with()
+        self.assertEqual(self.st.columns.call_args_list[0].args[0], 4)   # header + warning counter
+
+    def test_section_can_draw_the_header_into_a_reserved_container(self):
+        self.st.tabs.side_effect = lambda labels: [MagicMock() for _ in labels]
+        slot = MagicMock()
+        self.view.render_warnings_section([room("A")], None, header_container=slot)
+        slot.__enter__.assert_called_once()      # header drawn inside the container
+
+    def test_section_without_predictions_still_draws_warnings(self):
+        self.st.tabs.side_effect = lambda labels: [MagicMock() for _ in labels]
+        self.view.render_warnings_section([room("A")], None)
+        self.st.info.assert_called_once()
+        self.st.dataframe.assert_called_once()
+
+
+try:
+    from streamlit.testing.v1 import AppTest
+except ImportError:  # streamlit is optional (requirements-dashboard.txt)
+    AppTest = None
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _write_session(folder: Path, records: list[tuple]) -> Path:
+    """A minimal session: the repo's demo snapshot plus a raw.jsonl with chosen readings."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "latest.json").write_text(
+        (ROOT / "data" / "dashboard_demo.json").read_text(encoding="utf-8"), encoding="utf-8")
+    with (folder / "raw.jsonl").open("w", encoding="utf-8") as handle:
+        for index, (room_name, sensor_id, metric, value) in enumerate(records):
+            handle.write(json.dumps({
+                "time": f"2026-01-01T12:00:{index:02d}+00:00", "room": room_name,
+                "sensor_id": sensor_id, "metric": metric, "value": value,
+                "unit": {"temperature": "C", "humidity": "%", "particle_count": "ug/m3"}[metric],
+            }) + "\n")
+    return folder / "latest.json"
+
+
+@unittest.skipIf(AppTest is None, "streamlit is not installed")
+class DashboardIntegrationTests(unittest.TestCase):
+    """Run the real dashboard.py (Streamlit's headless AppTest) on a controlled session."""
+
+    def open_dashboard(self, latest: Path):
+        app = AppTest.from_file(str(ROOT / "dashboard.py"), default_timeout=90).run()
+        app.selectbox(key="snapshot_choice").set_value("Custom path").run()
+        app.text_input(key="snapshot_path").set_value(str(latest)).run()
+        self.assertEqual([e.value for e in app.exception], [])
+        return app
+
+    @staticmethod
+    def header(app):
+        return {m.label: m.value for m in app.metric
+                if m.label in ("Average temperature", "Feels like", "Rooms reporting",
+                               "Active warnings")}
+
+    def test_live_readings_raise_warnings_and_header_is_on_top(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            latest = _write_session(Path(tmp), [
+                ("Kitchen", "K1", "temperature", 22.0), ("Kitchen", "K1", "particle_count", 62.0),
+                ("Bathroom", "B1", "temperature", 22.0), ("Bathroom", "B1", "humidity", 88.0),
+                ("Bedroom", "D1", "temperature", 21.0),   # thermometer only
+            ])
+            app = self.open_dashboard(latest)
+        self.assertEqual([t.label for t in app.tabs], ["AI prediction", "Warnings"])
+        self.assertEqual(self.header(app)["Active warnings"], "2")
+        self.assertEqual(self.header(app)["Rooms reporting"], "3/5")
+        messages = " ".join(e.value for e in app.error)
+        self.assertIn("Kitchen: air particles very high", messages)
+        self.assertIn("Bathroom: mold risk", messages)
+        self.assertNotIn("Bedroom", messages)              # no humidity measured -> no mold alert
+        labels = [m.label for m in app.metric]
+        self.assertLess(labels.index("Average temperature"), labels.index("Latest [C]"))
+
+    def test_session_without_environment_sensors_makes_up_nothing(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            latest = _write_session(Path(tmp), [("Kitchen", "K1", "temperature", 22.0)])
+            app = self.open_dashboard(latest)
+        self.assertEqual(self.header(app)["Active warnings"], "0")
+        self.assertEqual(len([e for e in app.error]), 0)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ from pathlib import Path
 import streamlit as st
 
 from heatmap_support import FLOORPLANS, read_session_room_sensors, resolve_room_temperatures
+from warnings_support import measured_only
 from warnings_view import render_header, render_warnings
 
 ROOT = Path(__file__).resolve().parent
@@ -33,9 +34,12 @@ with st.sidebar:
 @st.fragment(run_every=interval)
 def show() -> None:
     live = {}
-    if choice != options[0]:
+    use_live = choice != options[0]
+    if use_live:
         live = read_session_room_sensors(ROOT / choice)
     sensors = resolve_room_temperatures(None, plan_name=plan_name, live_session_sensors=live)
+    if use_live:
+        sensors = measured_only(sensors)   # estimated/demo values must not raise warnings
     if stress:
         for sensor in sensors:
             if sensor["room"] == "Bathroom":
@@ -43,9 +47,12 @@ def show() -> None:
             if sensor["room"] == "Kitchen":
                 sensor["particle_count"] = 62.0
 
-    live_rooms = sum(1 for s in sensors if s["is_live"])
-    st.caption(f"{live_rooms}/{len(sensors)} rooms from the live stream; "
-               "the rest use fixed demo values.")
+    if use_live:
+        live_rooms = sum(1 for s in sensors if s["temp"] is not None)
+        st.caption(f"{live_rooms}/{len(sensors)} rooms with a live temperature; "
+                   "anything not measured is shown as —.")
+    else:
+        st.caption("Built-in demo values: fixed numbers, not measurements.")
     render_header(sensors)
     st.divider()
     render_warnings(sensors)

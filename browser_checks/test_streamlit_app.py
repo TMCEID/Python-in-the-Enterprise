@@ -25,9 +25,13 @@ class DashboardAppTests(unittest.TestCase):
 
     def test_demo_draws_metrics_without_an_exception(self):
         app = self.app.run()
+        app.selectbox(key="snapshot_choice").set_value("data/dashboard_demo.json").run()
         self.assertEqual(len(app.exception), 0)
-        self.assertEqual(len(app.metric), 4)
-        self.assertEqual(app.metric[2].value, "60")
+        # The page also has map, AI and warnings figures, so find the statistic cards by name.
+        values = {metric.label: metric.value for metric in app.metric}
+        for label in ("Window mean [C]", "Points in window", "Active warnings"):
+            self.assertIn(label, values)
+        self.assertEqual(values["Points in window"], "60")
 
     def test_pause_keeps_loaded_view(self):
         app = self.app.run()
