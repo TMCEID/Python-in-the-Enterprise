@@ -2,3 +2,73 @@ INFO | __main__ | Loaded configuration: /home/szumlat/room_visual/config/dashboa
 INFO | run_stream | Recording session: /home/szumlat/room_visual/output/sessions/20261118T071113_580286Z_24423469
 INFO | run_stream | Ctrl+C received; closing the current recording.
 INFO | run_stream | Session interrupted: 7732 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T203607_357669Z_d1250860
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T203609_507873Z_9c71fa11
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T203612_172112Z_40ebba3b
+INFO | run_stream | Session completed: 4 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T203613_008343Z_410dce56
+INFO | run_stream | Session completed: 4 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T210818_121742Z_54cbb726
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T210820_141657Z_4321d422
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T210910_168257Z_52924580
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T210931_213899Z_1e6ff3e7
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T211044_665151Z_ec44eed3
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T211046_689762Z_fcba8713
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T211136_718949Z_1f41413a
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T211157_742599Z_24acb15d
+INFO | run_stream | Session completed: 10 raw readings saved
+INFO | __main__ | Loaded configuration: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\config\dashboard_live.json
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T220140_013328Z_3b018a41
+INFO | __main__ | Loaded configuration: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\config\dashboard_live.json
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T220213_611909Z_31032fb5
+ERROR | __main__ | Run stopped: [WinError 5] Access is denied: 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220213_611909Z_31032fb5\\latest.json.tmp' -> 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220213_611909Z_31032fb5\\latest.json'
+ERROR | run_stream | Could not write final metadata; raw data may still be readable.
+Traceback (most recent call last):
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\run_stream.py", line 82, in run_simulation
+    publish()
+    ~~~~~~~^^
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\run_stream.py", line 52, in publish
+    write_snapshot(session / "latest.json", document)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\recording.py", line 39, in write_snapshot
+    temporary.replace(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json.tmp' -> 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\run_stream.py", line 103, in run_simulation
+    publish()
+    ~~~~~~~^^
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\run_stream.py", line 52, in publish
+    write_snapshot(session / "latest.json", document)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\recording.py", line 39, in write_snapshot
+    temporary.replace(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json.tmp' -> 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json'
+ERROR | __main__ | Run stopped: [WinError 5] Access is denied: 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json.tmp' -> 'C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions\\20261203T220140_013328Z_3b018a41\\latest.json'
+INFO | __main__ | Loaded configuration: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\config\house_heatmap_live.json
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T220319_500125Z_b4a15a0d
+INFO | run_stream | Ctrl+C received; closing the current recording.
+INFO | run_stream | Session interrupted: 194 raw readings saved
+INFO | __main__ | Loaded configuration: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\config\house_heatmap_live.json
+INFO | run_stream | Recording session: C:\Users\user\.gemini\antigravity\worktrees\Python-in-the-Enterprise\temperature_prediction_model\output\sessions\20261203T220404_552988Z_f90f08de
+INFO | run_stream | Ctrl+C received; closing the current recording.
+INFO | run_stream | Session interrupted: 784 raw readings saved

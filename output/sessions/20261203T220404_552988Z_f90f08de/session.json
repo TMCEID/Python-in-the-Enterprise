@@ -1,0 +1,176 @@
+{
+  "started_at": "2026-12-03T22:04:04.556293+00:00",
+  "config": {
+    "mode": "simulation",
+    "simulation": {
+      "max_readings": null,
+      "sensors": [
+        {
+          "room": "Living Room",
+          "sensor_id": "ENV-LR-01",
+          "metric": "temperature",
+          "interval_seconds": 1.0,
+          "mean": 21.5,
+          "noise_std": 0.25,
+          "seed": 101
+        },
+        {
+          "room": "Living Room",
+          "sensor_id": "ENV-LR-01",
+          "metric": "humidity",
+          "interval_seconds": 2.0,
+          "mean": 46.0,
+          "noise_std": 1.0,
+          "seed": 102
+        },
+        {
+          "room": "Living Room",
+          "sensor_id": "ENV-LR-01",
+          "metric": "pressure",
+          "interval_seconds": 3.0,
+          "mean": 1014.2,
+          "noise_std": 0.4,
+          "seed": 103
+        },
+        {
+          "room": "Kitchen",
+          "sensor_id": "ENV-KT-02",
+          "metric": "temperature",
+          "interval_seconds": 1.2,
+          "mean": 22.8,
+          "noise_std": 0.3,
+          "seed": 201
+        },
+        {
+          "room": "Kitchen",
+          "sensor_id": "ENV-KT-02",
+          "metric": "humidity",
+          "interval_seconds": 2.2,
+          "mean": 54.0,
+          "noise_std": 1.2,
+          "seed": 202
+        },
+        {
+          "room": "Kitchen",
+          "sensor_id": "ENV-KT-02",
+          "metric": "pressure",
+          "interval_seconds": 3.2,
+          "mean": 1014.0,
+          "noise_std": 0.4,
+          "seed": 203
+        },
+        {
+          "room": "Bedroom",
+          "sensor_id": "ENV-BR-03",
+          "metric": "temperature",
+          "interval_seconds": 1.3,
+          "mean": 18.6,
+          "noise_std": 0.25,
+          "seed": 301
+        },
+        {
+          "room": "Bedroom",
+          "sensor_id": "ENV-BR-03",
+          "metric": "humidity",
+          "interval_seconds": 2.3,
+          "mean": 48.5,
+          "noise_std": 1.0,
+          "seed": 302
+        },
+        {
+          "room": "Bedroom",
+          "sensor_id": "ENV-BR-03",
+          "metric": "pressure",
+          "interval_seconds": 3.3,
+          "mean": 1014.3,
+          "noise_std": 0.4,
+          "seed": 303
+        },
+        {
+          "room": "Hallway",
+          "sensor_id": "ENV-HW-04",
+          "metric": "temperature",
+          "interval_seconds": 1.4,
+          "mean": 20.2,
+          "noise_std": 0.2,
+          "seed": 401
+        },
+        {
+          "room": "Hallway",
+          "sensor_id": "ENV-HW-04",
+          "metric": "humidity",
+          "interval_seconds": 2.4,
+          "mean": 44.0,
+          "noise_std": 1.0,
+          "seed": 402
+        },
+        {
+          "room": "Hallway",
+          "sensor_id": "ENV-HW-04",
+          "metric": "pressure",
+          "interval_seconds": 3.4,
+          "mean": 1014.1,
+          "noise_std": 0.4,
+          "seed": 403
+        },
+        {
+          "room": "Bathroom",
+          "sensor_id": "ENV-BT-05",
+          "metric": "temperature",
+          "interval_seconds": 1.5,
+          "mean": 23.1,
+          "noise_std": 0.3,
+          "seed": 501
+        },
+        {
+          "room": "Bathroom",
+          "sensor_id": "ENV-BT-05",
+          "metric": "humidity",
+          "interval_seconds": 2.5,
+          "mean": 68.0,
+          "noise_std": 1.5,
+          "seed": 502
+        },
+        {
+          "room": "Bathroom",
+          "sensor_id": "ENV-BT-05",
+          "metric": "pressure",
+          "interval_seconds": 3.5,
+          "mean": 1013.9,
+          "noise_std": 0.4,
+          "seed": 503
+        }
+      ]
+    },
+    "recording": {
+      "directory": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\sessions",
+      "fsync": false
+    },
+    "stream": {
+      "window_size": 60
+    },
+    "selection": {
+      "room": "Living Room",
+      "sensor_id": "ENV-LR-01",
+      "metric": "temperature"
+    },
+    "calibration": {
+      "enabled": false,
+      "scale": 1.0,
+      "offset": 0.0
+    },
+    "logging": {
+      "level": "INFO",
+      "path": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\Python-in-the-Enterprise\\temperature_prediction_model\\output\\simulation.log"
+    },
+    "visualisation": {
+      "moving_average_samples": 5,
+      "file_window_size": 300
+    }
+  },
+  "status": "interrupted",
+  "records_saved": 784,
+  "selected_records": 102,
+  "finished_at": "2026-12-03T22:05:46.942199+00:00",
+  "elapsed_seconds": 102.38594800000283
+}

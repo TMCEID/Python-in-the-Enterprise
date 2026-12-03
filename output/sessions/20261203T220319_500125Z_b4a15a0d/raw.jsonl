@@ -1,0 +1,194 @@
+{"time": "2026-12-03T22:03:20.509270+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.356383206734943}
+{"time": "2026-12-03T22:03:20.750268+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 23.042965970546117}
+{"time": "2026-12-03T22:03:20.809439+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.23955587162421}
+{"time": "2026-12-03T22:03:20.910518+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 19.988727845468674}
+{"time": "2026-12-03T22:03:21.009117+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.829625403771278}
+{"time": "2026-12-03T22:03:21.509368+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.419686701673086}
+{"time": "2026-12-03T22:03:21.514861+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 46.826002172875576}
+{"time": "2026-12-03T22:03:21.709147+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 54.15039674729502}
+{"time": "2026-12-03T22:03:21.809046+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 49.71488080164609}
+{"time": "2026-12-03T22:03:21.909354+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.908973185781086}
+{"time": "2026-12-03T22:03:21.909518+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 44.1975610033639}
+{"time": "2026-12-03T22:03:22.008988+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 67.08937393358784}
+{"time": "2026-12-03T22:03:22.109362+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.86628031037785}
+{"time": "2026-12-03T22:03:22.309096+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.203071420425342}
+{"time": "2026-12-03T22:03:22.509088+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 22.054055506128684}
+{"time": "2026-12-03T22:03:22.511769+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.6377605019344}
+{"time": "2026-12-03T22:03:22.511922+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.77558492293433}
+{"time": "2026-12-03T22:03:22.709013+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1014.6469396069567}
+{"time": "2026-12-03T22:03:22.809274+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1015.3325993980693}
+{"time": "2026-12-03T22:03:22.909374+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1014.1008228833821}
+{"time": "2026-12-03T22:03:23.009311+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1014.078138538832}
+{"time": "2026-12-03T22:03:23.109050+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 23.044539808168253}
+{"time": "2026-12-03T22:03:23.409305+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.323109633190775}
+{"time": "2026-12-03T22:03:23.508992+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.377071437580867}
+{"time": "2026-12-03T22:03:23.511321+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 47.10984912257793}
+{"time": "2026-12-03T22:03:23.709478+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.359252895791762}
+{"time": "2026-12-03T22:03:23.909407+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 52.28004690709098}
+{"time": "2026-12-03T22:03:24.009325+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.1310089204557}
+{"time": "2026-12-03T22:03:24.109340+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.23007647871476}
+{"time": "2026-12-03T22:03:24.309143+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.80564816903055}
+{"time": "2026-12-03T22:03:24.309288+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.592894583377166}
+{"time": "2026-12-03T22:03:24.509223+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.138873752355487}
+{"time": "2026-12-03T22:03:24.511693+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 67.96849224677136}
+{"time": "2026-12-03T22:03:24.709187+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.611577170223796}
+{"time": "2026-12-03T22:03:25.109136+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 19.881724750902773}
+{"time": "2026-12-03T22:03:25.509150+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.807811358099674}
+{"time": "2026-12-03T22:03:25.509292+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.575641062052775}
+{"time": "2026-12-03T22:03:25.511557+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 46.763399447055306}
+{"time": "2026-12-03T22:03:25.511711+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.142041583976}
+{"time": "2026-12-03T22:03:25.511771+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.643097534627536}
+{"time": "2026-12-03T22:03:25.909443+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1014.4148965983795}
+{"time": "2026-12-03T22:03:26.009262+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.632544221414175}
+{"time": "2026-12-03T22:03:26.109113+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 53.328282790356866}
+{"time": "2026-12-03T22:03:26.109244+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1014.508146495047}
+{"time": "2026-12-03T22:03:26.309044+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1014.4659446667168}
+{"time": "2026-12-03T22:03:26.409430+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 47.42844775606127}
+{"time": "2026-12-03T22:03:26.509362+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.539129419734472}
+{"time": "2026-12-03T22:03:26.511597+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1014.2287395647526}
+{"time": "2026-12-03T22:03:26.511735+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.25431806480649}
+{"time": "2026-12-03T22:03:26.709115+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.338462322833507}
+{"time": "2026-12-03T22:03:26.709280+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.3612845220343}
+{"time": "2026-12-03T22:03:27.009356+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.952500972341856}
+{"time": "2026-12-03T22:03:27.009489+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 66.37475499322282}
+{"time": "2026-12-03T22:03:27.309300+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.970002881602245}
+{"time": "2026-12-03T22:03:27.508992+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.672622968603594}
+{"time": "2026-12-03T22:03:27.511364+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 47.38214849125401}
+{"time": "2026-12-03T22:03:27.909439+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.306765647384555}
+{"time": "2026-12-03T22:03:27.909577+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.007891216530158}
+{"time": "2026-12-03T22:03:28.309166+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 54.42961892491355}
+{"time": "2026-12-03T22:03:28.509465+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.40798428887838}
+{"time": "2026-12-03T22:03:28.512200+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.0732317624565}
+{"time": "2026-12-03T22:03:28.512319+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.34428708072458}
+{"time": "2026-12-03T22:03:28.609069+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.579621043847432}
+{"time": "2026-12-03T22:03:28.709360+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.12594368322468}
+{"time": "2026-12-03T22:03:29.179396+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.894501782852895}
+{"time": "2026-12-03T22:03:29.179645+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1013.7767021295011}
+{"time": "2026-12-03T22:03:29.179868+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.20466500083551}
+{"time": "2026-12-03T22:03:29.309484+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.323403797522094}
+{"time": "2026-12-03T22:03:29.409252+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1014.7370839549739}
+{"time": "2026-12-03T22:03:29.509425+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.872708643246956}
+{"time": "2026-12-03T22:03:29.512825+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.23260878217151}
+{"time": "2026-12-03T22:03:29.513061+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 70.18296671912249}
+{"time": "2026-12-03T22:03:29.709147+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1014.2833431992642}
+{"time": "2026-12-03T22:03:29.909529+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 19.265350610350154}
+{"time": "2026-12-03T22:03:30.009398+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.044247432336245}
+{"time": "2026-12-03T22:03:30.009615+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1014.0227755480379}
+{"time": "2026-12-03T22:03:30.309045+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.228186160514884}
+{"time": "2026-12-03T22:03:30.509188+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 52.592353527643674}
+{"time": "2026-12-03T22:03:30.509340+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.655880834724403}
+{"time": "2026-12-03T22:03:30.709395+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.16307743440913}
+{"time": "2026-12-03T22:03:31.009235+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.603428517482605}
+{"time": "2026-12-03T22:03:31.209462+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.62716964621951}
+{"time": "2026-12-03T22:03:31.509199+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.98174193236373}
+{"time": "2026-12-03T22:03:31.509334+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 22.147082776504615}
+{"time": "2026-12-03T22:03:31.511520+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.38256713836118}
+{"time": "2026-12-03T22:03:31.511631+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1013.5606561011941}
+{"time": "2026-12-03T22:03:31.511685+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.826275719425713}
+{"time": "2026-12-03T22:03:31.511728+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.023536806475285}
+{"time": "2026-12-03T22:03:32.008978+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 67.70503942135272}
+{"time": "2026-12-03T22:03:32.109299+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.276302312026818}
+{"time": "2026-12-03T22:03:32.309037+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1013.8367931508055}
+{"time": "2026-12-03T22:03:32.508972+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.648103951006796}
+{"time": "2026-12-03T22:03:32.511856+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 19.238243890071132}
+{"time": "2026-12-03T22:03:32.709040+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.67323946380549}
+{"time": "2026-12-03T22:03:32.709240+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 51.162807744784985}
+{"time": "2026-12-03T22:03:32.709340+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1015.5117915989498}
+{"time": "2026-12-03T22:03:33.009279+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.414367779446792}
+{"time": "2026-12-03T22:03:33.109067+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1013.2651913255032}
+{"time": "2026-12-03T22:03:33.309071+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.75657165263441}
+{"time": "2026-12-03T22:03:33.509082+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.570096905671473}
+{"time": "2026-12-03T22:03:33.512350+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.0440056121127}
+{"time": "2026-12-03T22:03:33.512504+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1014.2226446611717}
+{"time": "2026-12-03T22:03:33.512566+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 19.912450026903432}
+{"time": "2026-12-03T22:03:33.809185+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.824429292617886}
+{"time": "2026-12-03T22:03:33.909419+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.69510592102871}
+{"time": "2026-12-03T22:03:33.909680+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.68589451862037}
+{"time": "2026-12-03T22:03:34.509080+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.863462857209452}
+{"time": "2026-12-03T22:03:34.512333+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.2352720263237}
+{"time": "2026-12-03T22:03:34.512495+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.991222628634823}
+{"time": "2026-12-03T22:03:34.512578+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 67.13393896479796}
+{"time": "2026-12-03T22:03:34.909292+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 51.8960690329195}
+{"time": "2026-12-03T22:03:34.909439+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.383672311201583}
+{"time": "2026-12-03T22:03:35.109291+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.488106543801788}
+{"time": "2026-12-03T22:03:35.109494+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.75334825118727}
+{"time": "2026-12-03T22:03:35.509057+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1014.0996886767635}
+{"time": "2026-12-03T22:03:35.509208+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.727036409802224}
+{"time": "2026-12-03T22:03:35.512114+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.13013802064583}
+{"time": "2026-12-03T22:03:35.609229+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 47.552455378089725}
+{"time": "2026-12-03T22:03:36.009043+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.057894690978788}
+{"time": "2026-12-03T22:03:36.009228+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1014.5923205645511}
+{"time": "2026-12-03T22:03:36.309298+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.66101191518686}
+{"time": "2026-12-03T22:03:36.309450+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 42.74586486694884}
+{"time": "2026-12-03T22:03:36.309534+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.64306435454773}
+{"time": "2026-12-03T22:03:36.409095+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.020103897548033}
+{"time": "2026-12-03T22:03:36.509038+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.311228850103724}
+{"time": "2026-12-03T22:03:36.512399+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1014.7486145951858}
+{"time": "2026-12-03T22:03:37.009238+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 70.25295100445896}
+{"time": "2026-12-03T22:03:37.009390+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1013.961424887444}
+{"time": "2026-12-03T22:03:37.109156+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 55.02665793706987}
+{"time": "2026-12-03T22:03:37.509150+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.596467703894255}
+{"time": "2026-12-03T22:03:37.509343+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.710053870148084}
+{"time": "2026-12-03T22:03:37.512551+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 47.1839992938131}
+{"time": "2026-12-03T22:03:37.512869+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.357341285642}
+{"time": "2026-12-03T22:03:37.512996+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.1431885374895}
+{"time": "2026-12-03T22:03:37.709416+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.164725774463445}
+{"time": "2026-12-03T22:03:37.709603+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.400175824056863}
+{"time": "2026-12-03T22:03:37.909424+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 49.20943305761095}
+{"time": "2026-12-03T22:03:38.509032+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.336281671103052}
+{"time": "2026-12-03T22:03:38.709400+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.753474314581688}
+{"time": "2026-12-03T22:03:38.709575+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1013.4718047205539}
+{"time": "2026-12-03T22:03:38.709653+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 44.84816733872623}
+{"time": "2026-12-03T22:03:39.009097+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.109164363161348}
+{"time": "2026-12-03T22:03:39.009269+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.720250584833497}
+{"time": "2026-12-03T22:03:39.109456+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.130036952285526}
+{"time": "2026-12-03T22:03:39.309393+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 55.4324022418998}
+{"time": "2026-12-03T22:03:39.309585+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1014.1983615857279}
+{"time": "2026-12-03T22:03:39.524316+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.81624746869131}
+{"time": "2026-12-03T22:03:39.552211+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 46.329687946095625}
+{"time": "2026-12-03T22:03:39.552552+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 66.04814934979488}
+{"time": "2026-12-03T22:03:39.909190+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.73459035262251}
+{"time": "2026-12-03T22:03:39.909399+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1014.0618440463217}
+{"time": "2026-12-03T22:03:40.209223+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.64337188561271}
+{"time": "2026-12-03T22:03:40.309121+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.42131738293923}
+{"time": "2026-12-03T22:03:40.509308+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.359359566083704}
+{"time": "2026-12-03T22:03:40.514327+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.0370723857407}
+{"time": "2026-12-03T22:03:40.514594+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.89216986078432}
+{"time": "2026-12-03T22:03:40.514841+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1013.8519439041413}
+{"time": "2026-12-03T22:03:40.514961+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.20807949400183}
+{"time": "2026-12-03T22:03:41.109194+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.61726062784444}
+{"time": "2026-12-03T22:03:41.109341+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 44.3273315602047}
+{"time": "2026-12-03T22:03:41.509159+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 54.33038511942917}
+{"time": "2026-12-03T22:03:41.509337+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.597014239510592}
+{"time": "2026-12-03T22:03:41.514322+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.115504334527465}
+{"time": "2026-12-03T22:03:41.609042+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.269577789102605}
+{"time": "2026-12-03T22:03:41.909118+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1014.2591334258437}
+{"time": "2026-12-03T22:03:41.909255+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 19.899402977400214}
+{"time": "2026-12-03T22:03:42.008987+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.666519479884755}
+{"time": "2026-12-03T22:03:42.009122+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 70.08637826771914}
+{"time": "2026-12-03T22:03:42.309247+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.732031310871374}
+{"time": "2026-12-03T22:03:42.509260+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.307218660614282}
+{"time": "2026-12-03T22:03:42.512486+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 47.60047250044466}
+{"time": "2026-12-03T22:03:42.609515+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "pressure", "unit": "hPa", "value": 1013.8989317013546}
+{"time": "2026-12-03T22:03:42.909324+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.23302309810936}
+{"time": "2026-12-03T22:03:43.309380+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "pressure", "unit": "hPa", "value": 1012.919259850861}
+{"time": "2026-12-03T22:03:43.309527+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.169677590722003}
+{"time": "2026-12-03T22:03:43.509276+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 23.011397615486576}
+{"time": "2026-12-03T22:03:43.509427+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.590488219746668}
+{"time": "2026-12-03T22:03:43.512290+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 45.1729707927631}
+{"time": "2026-12-03T22:03:43.512435+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "pressure", "unit": "hPa", "value": 1014.0772806667546}
+{"time": "2026-12-03T22:03:43.512511+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 23.221132723937366}
+{"time": "2026-12-03T22:03:43.512573+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "humidity", "unit": "%", "value": 43.48169490079321}
+{"time": "2026-12-03T22:03:43.709522+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "humidity", "unit": "%", "value": 54.41997569919519}
+{"time": "2026-12-03T22:03:44.009272+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "pressure", "unit": "hPa", "value": 1014.0471045324279}
+{"time": "2026-12-03T22:03:44.209150+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 18.809501201954358}
+{"time": "2026-12-03T22:03:44.509264+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.857210190905207}
+{"time": "2026-12-03T22:03:44.514531+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "humidity", "unit": "%", "value": 68.54887128169732}
+{"time": "2026-12-03T22:03:44.709099+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "temperature", "unit": "C", "value": 22.77995874258323}
+{"time": "2026-12-03T22:03:44.709278+00:00", "room": "Hallway", "sensor_id": "ENV-HW-04", "metric": "temperature", "unit": "C", "value": 20.194846121203817}
+{"time": "2026-12-03T22:03:44.809087+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "humidity", "unit": "%", "value": 48.980559607861075}
+{"time": "2026-12-03T22:03:45.009401+00:00", "room": "Bathroom", "sensor_id": "ENV-BT-05", "metric": "temperature", "unit": "C", "value": 22.377467125451396}
+{"time": "2026-12-03T22:03:45.109043+00:00", "room": "Kitchen", "sensor_id": "ENV-KT-02", "metric": "pressure", "unit": "hPa", "value": 1013.5145931910679}
+{"time": "2026-12-03T22:03:45.509410+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "temperature", "unit": "C", "value": 21.79854372892903}
+{"time": "2026-12-03T22:03:45.513316+00:00", "room": "Living Room", "sensor_id": "ENV-LR-01", "metric": "humidity", "unit": "%", "value": 47.184776097349435}
+{"time": "2026-12-03T22:03:45.513498+00:00", "room": "Bedroom", "sensor_id": "ENV-BR-03", "metric": "temperature", "unit": "C", "value": 19.010936386983463}
