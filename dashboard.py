@@ -31,6 +31,7 @@ from temperature_prediction import (
     train_from_generators,
 )
 from temperature_prediction.features import _parse_iso_time
+from warnings_view import render_warnings_section
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Room sensors", layout="wide")
@@ -69,7 +70,8 @@ with st.sidebar:
 
     st.divider()
     st.header("AI temperature prediction")
-    show_ai = st.checkbox("Show AI prediction & room warnings", value=True, key="show_ai_prediction")
+    show_ai = st.checkbox("Show AI prediction & low-temperature warnings", value=True,
+                           key="show_ai_prediction")
     ai_low_threshold = st.number_input(
         "Low temperature warning below (°C)",
         min_value=-50.0,
@@ -278,6 +280,10 @@ def display_snapshot():
         st.info("No snapshot loaded yet. Start the collector, or select the offline demo.")
         return
 
+    # Reserved now so the warnings header (average / feels like / warning count) sits at
+    # the very top; it is filled further down, once the room sensors are known.
+    header_slot = st.container()
+
     # Top selectors drive both the time-series chart/mean and the whole-house heatmap.
     channels = list_session_channels(path)
     snapshot = base_snapshot
@@ -351,16 +357,21 @@ def display_snapshot():
     if show_heatmap:
         floorplan_sensors = render_house_heatmap(snapshot)
 
-    if show_ai:
-        if floorplan_sensors is None:
-            live_sensors = read_session_room_sensors(path)
-            floorplan_sensors = resolve_room_temperatures(
-                snapshot,
-                plan_name=plan_choice,
-                previous_temps=st.session_state.get("prev_room_temps", {}),
-                live_session_sensors=live_sensors,
-            )
-        render_ai_predictions(snapshot, floorplan_sensors)
+    # Tabs "AI prediction" and "Warnings" (header goes to header_slot above). Needs the
+    # room sensors even when the heatmap is hidden or the AI view is off.
+    if floorplan_sensors is None:
+        live_sensors = read_session_room_sensors(path)
+        floorplan_sensors = resolve_room_temperatures(
+            snapshot,
+            plan_name=plan_choice,
+            previous_temps=st.session_state.get("prev_room_temps", {}),
+            live_session_sensors=live_sensors,
+        )
+    render_warnings_section(
+        floorplan_sensors,
+        (lambda: render_ai_predictions(snapshot, floorplan_sensors)) if show_ai else None,
+        header_container=header_slot,
+    )
 
     with st.expander("Window data and snapshot metadata"):
         st.dataframe(columns)

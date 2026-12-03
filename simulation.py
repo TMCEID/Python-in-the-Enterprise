@@ -26,7 +26,7 @@ in percent, pressure in hPa. The clipping is a teaching model, not sensor physic
             raise ValueError("The simulated value overflowed; reduce mean/noise_std.")
         if sensor["metric"] == "humidity":
             value = min(100.0, max(0.0, value))
-        elif sensor["metric"] == "pressure":
+        elif sensor["metric"] in ("pressure", "particle_count"):
             value = max(0.0, value)
         yield value
 

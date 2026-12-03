@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Generated logs
+output/*.log
+
+# Generated simulation sessions
+output/sessions/
+
+# IDE
+.idea/
+.vscode/

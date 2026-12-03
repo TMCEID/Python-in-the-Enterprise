@@ -1,4 +1,0 @@
-{"time": "2026-12-03T20:36:13.347448+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "temperature", "unit": "C", "value": 20.963977417605516}
-{"time": "2026-12-03T20:36:13.371046+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "humidity", "unit": "%", "value": 46.49860845104087}
-{"time": "2026-12-03T20:36:13.371046+00:00", "room": "laboratory", "sensor_id": "station-01", "metric": "pressure", "unit": "hPa", "value": 1012.5804326666802}
-{"time": "2026-12-03T20:36:13.371046+00:00", "room": "office", "sensor_id": "station-02", "metric": "temperature", "unit": "C", "value": 22.952436392688735}
