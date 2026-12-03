@@ -2,3 +2,8 @@ INFO | __main__ | Loaded configuration: /home/szumlat/room_visual/config/dashboa
 INFO | run_stream | Recording session: /home/szumlat/room_visual/output/sessions/20261118T071113_580286Z_24423469
 INFO | run_stream | Ctrl+C received; closing the current recording.
 INFO | run_stream | Session interrupted: 7732 raw readings saved
+INFO | __main__ | Loaded configuration: C:\Users\migue\Documents\3.1\Python inE\Project\Python-in-the-Enterprise\config\dashboard_live.json
+INFO | run_stream | Recording session: C:\Users\migue\Documents\3.1\Python inE\Project\Python-in-the-Enterprise\output\sessions\20261203T190044_201826Z_de5857a5
+ERROR | __main__ | Run stopped: [WinError 5] Acceso denegado: 'C:\\Users\\migue\\Documents\\3.1\\Python inE\\Project\\Python-in-the-Enterprise\\output\\sessions\\20261203T190044_201826Z_de5857a5\\latest.json.tmp' -> 'C:\\Users\\migue\\Documents\\3.1\\Python inE\\Project\\Python-in-the-Enterprise\\output\\sessions\\20261203T190044_201826Z_de5857a5\\latest.json'
+INFO | __main__ | Loaded configuration: C:\Users\migue\Documents\3.1\Python inE\Project\Python-in-the-Enterprise\config\house_heatmap_live.json
+INFO | run_stream | Recording session: C:\Users\migue\Documents\3.1\Python inE\Project\Python-in-the-Enterprise\output\sessions\20261203T193450_519108Z_67982981
