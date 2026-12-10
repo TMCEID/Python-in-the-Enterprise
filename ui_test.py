@@ -1,7 +1,7 @@
 """Custom Streamlit dashboard wired to dashboard_support and heatmap_support.
 
 Start with:
-    python -m streamlit run ui_test.py
+    python open_ui.py
 """
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,6 +24,7 @@ from heatmap_support import (
     render_interactive_heatmap_html,
     resolve_room_temperatures,
 )
+from temperature_prediction import predict_dashboard_rooms
 
 ROOT = Path(__file__).resolve().parent
 
@@ -918,9 +919,113 @@ def render_graphs_screen(
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
 
-def render_ai_predictions_screen() -> None:
-    """Screen 4: Placeholder screen for future AI room predictions."""
-    st.markdown('<div style="height: calc(100vh - 140px);"></div>', unsafe_allow_html=True)
+def render_ai_predictions_screen(
+    snapshot: dict | None,
+    snapshot_path: Path | None,
+    floorplan_sensors: list[dict],
+) -> None:
+    """Screen 4: Show AI next-temperature forecasts and low-temperature warnings."""
+    st.subheader("AI temperature predictions")
+    st.caption("Per-room next-reading forecasts from the project's trained temperature model.")
+
+    threshold = st.number_input(
+        "Low-temperature warning below (°C)",
+        min_value=-50.0,
+        max_value=50.0,
+        value=19.0,
+        step=0.5,
+        key="ai_low_threshold",
+    )
+    if snapshot is None:
+        st.info("Load a sensor snapshot to see AI temperature predictions.")
+        return
+
+    room_statuses = predict_dashboard_rooms(
+        snapshot,
+        snapshot_path,
+        floorplan_sensors,
+        low_temp_threshold=threshold,
+    )
+    if not room_statuses:
+        st.info("No temperature data is available for AI prediction yet.")
+        return
+
+    warnings = [room for room in room_statuses if room["is_warning"]]
+    if warnings:
+        rooms = ", ".join(f'{room["room"]} ({room["sensor_id"]})' for room in warnings)
+        st.warning(
+            f"Low temperature detected in: {rooms} "
+            f"(threshold: {threshold:.1f} °C)."
+        )
+    else:
+        st.success(
+            f"All {len(room_statuses)} room(s) are at or above {threshold:.1f} °C."
+        )
+
+    for start in range(0, len(room_statuses), 3):
+        room_group = room_statuses[start : start + 3]
+        columns = st.columns(len(room_group))
+        for column, room in zip(columns, room_group):
+            with column:
+                status = "WARNING" if room["is_warning"] else "OK"
+                st.markdown(f'**{room["room"]}** · `{status}`')
+                st.metric(
+                    "AI predicted next temperature",
+                    f'{room["next_temperature"]:.2f} °C',
+                    delta=f'{room["delta_vs_real"]:+.2f} °C vs current',
+                )
+                st.caption(
+                    f'Current: {room["latest_temperature"]:.2f} °C · '
+                    f'Source: {room.get("data_source", "—")}'
+                )
+                st.caption(room["status_reason"])
+
+    table_rows = [
+        {
+            "Room": room["room"],
+            "Sensor": room["sensor_id"],
+            "Status": room["status"],
+            "Current [°C]": round(room["latest_temperature"], 2),
+            "Predicted next [°C]": round(room["next_temperature"], 2),
+            "Previous forecast error [°C]": (
+                None if room["last_step_error"] is None else round(room["last_step_error"], 2)
+            ),
+            "Source": room.get("data_source", "—"),
+        }
+        for room in room_statuses
+    ]
+    st.dataframe(table_rows, use_container_width=True, hide_index=True)
+
+    rooms_with_history = [room for room in room_statuses if len(room.get("points", [])) >= 2]
+    if rooms_with_history:
+        labels = [f'{room["room"]} ({room["sensor_id"]})' for room in rooms_with_history]
+        selected_label = st.selectbox(
+            "Compare actual and predicted temperatures",
+            labels,
+            key="ai_room_chart_select",
+        )
+        selected_room = rooms_with_history[labels.index(selected_label)]
+        chart = {
+            "Time (UTC)": [
+                datetime.fromisoformat(point["time"].replace("Z", "+00:00"))
+                for point in selected_room["points"]
+            ],
+            "Actual temperature (°C)": [point["actual"] for point in selected_room["points"]],
+            "AI predicted (°C)": [point["predicted"] for point in selected_room["points"]],
+        }
+        st.line_chart(
+            chart,
+            x="Time (UTC)",
+            y=["Actual temperature (°C)", "AI predicted (°C)"],
+            x_label="Recorded time",
+            y_label="Temperature (°C)",
+            height=320,
+        )
+        if selected_room["walk_forward_mae"] is not None:
+            st.caption(
+                f'Walk-forward MAE for {selected_room["room"]}: '
+                f'{selected_room["walk_forward_mae"]:.3f} °C'
+            )
 
 
 # -----------------------------------------------------------------------------
@@ -985,7 +1090,7 @@ def render_app() -> None:
             elif page == "Graphs":
                 render_graphs_screen(base_snapshot, path, floorplan_sensors)
             elif page == "AI Predictions":
-                render_ai_predictions_screen()
+                render_ai_predictions_screen(base_snapshot, path, floorplan_sensors)
 
             # Compact, collapsed collector & floorplan controls at the bottom
             with st.expander("Collector Source & Display Settings", expanded=False):
